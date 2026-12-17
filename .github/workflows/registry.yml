@@ -1,0 +1,24 @@
+name: Publish MCP Registry
+on:
+  push:
+    branches: [main]
+    paths: ['server.json', '.github/workflows/registry.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          curl -fsS --max-time 25 -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' https://app.alert-invest.com/api/mcp | jq -e '.result.tools | length == 4'
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.7.9/mcp-publisher_linux_amd64.tar.gz | tar -xz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
+          curl -fsS --retry 4 --retry-all-errors 'https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Zouavita%2Falert-invest-mcp/versions/latest' | jq -e '.server.remotes[0].url == "https://app.alert-invest.com/api/mcp"'
