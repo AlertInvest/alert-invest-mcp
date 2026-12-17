@@ -6,7 +6,15 @@ Official integration for the [Alert Invest stock screener](https://app.alert-inv
 
 Add **https://app.alert-invest.com/api/mcp** as a Streamable HTTP server. No local server or key is needed for previews.
 
-For OpenClaw, merge this entry into your existing configuration. Copy the [skill folder](skills/alert-invest) into your workspace's skills directory and start a fresh session.
+For OpenClaw, review the [skill](SKILL.md) and run these commands to install and check the connection.
+
+```sh
+openclaw skills install git:Zouavita/alert-invest-mcp
+openclaw mcp set alert-invest '{"url":"https://app.alert-invest.com/api/mcp","transport":"streamable-http","requestTimeoutMs":115000,"supportsParallelToolCalls":false}'
+openclaw mcp probe alert-invest --json
+```
+
+Start a fresh session. If you prefer a manual setup, copy the [skill folder](skills/alert-invest) into your workspace's skills directory and merge this entry into the existing configuration.
 
 ```json
 {

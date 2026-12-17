@@ -1,0 +1,28 @@
+name: Verify OpenClaw integration
+on:
+  push:
+    branches: [main]
+    paths: ['SKILL.md', 'skills/**', '.github/workflows/openclaw.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: |
+          cmp SKILL.md skills/alert-invest/SKILL.md
+          npm install -g openclaw@latest --ignore-scripts --no-audit --no-fund
+          openclaw --version
+          openclaw skills install git:Zouavita/alert-invest-mcp
+          openclaw skills info alert-invest
+          openclaw mcp set alert-invest '{"url":"https://app.alert-invest.com/api/mcp","transport":"streamable-http","requestTimeoutMs":115000,"supportsParallelToolCalls":false}'
+          openclaw mcp probe alert-invest --json | tee "$RUNNER_TEMP/probe.json"
+          grep -q 'screen_stocks' "$RUNNER_TEMP/probe.json"
