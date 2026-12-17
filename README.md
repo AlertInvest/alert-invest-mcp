@@ -9,7 +9,7 @@ Add **https://app.alert-invest.com/api/mcp** as a Streamable HTTP server. No loc
 For OpenClaw, review the [skill](SKILL.md) and run these commands to install and check the connection.
 
 ```sh
-openclaw skills install git:Zouavita/alert-invest-mcp
+openclaw skills install git:AlertInvest/alert-invest-mcp
 openclaw mcp set alert-invest '{"url":"https://app.alert-invest.com/api/mcp","transport":"streamable-http","requestTimeoutMs":115000,"supportsParallelToolCalls":false}'
 openclaw mcp probe alert-invest --json
 ```

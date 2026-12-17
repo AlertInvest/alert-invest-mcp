@@ -21,4 +21,4 @@ jobs:
           curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.7.9/mcp-publisher_linux_amd64.tar.gz | tar -xz mcp-publisher
           ./mcp-publisher login github-oidc
           ./mcp-publisher publish
-          curl -fsS --retry 4 --retry-all-errors 'https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Zouavita%2Falert-invest-mcp/versions/latest' | jq -e '.server.remotes[0].url == "https://app.alert-invest.com/api/mcp"'
+          curl -fsS --retry 4 --retry-all-errors 'https://registry.modelcontextprotocol.io/v0.1/servers/io.github.AlertInvest%2Falert-invest-mcp/versions/latest' | jq -e '.server.remotes[0].url == "https://app.alert-invest.com/api/mcp"'
