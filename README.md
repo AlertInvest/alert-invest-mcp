@@ -1,5 +1,7 @@
 # Alert Invest MCP
 
+[![mcptry](https://mcptry.com/badge/io.github.AlertInvest/alert-invest-mcp)](https://mcptry.com/servers/io.github.AlertInvest/alert-invest-mcp)
+
 Official integration for the [Alert Invest stock screener](https://app.alert-invest.com/mcp?via=github). Use it to compare reported fund activity, insider purchases and valuation signals. This repository contains the client configuration and OpenClaw skill. The hosted service is read-only.
 
 ## Connect

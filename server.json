@@ -3,8 +3,25 @@
   "name": "io.github.AlertInvest/alert-invest-mcp",
   "title": "Alert Invest Stock Screener",
   "description": "Screen stocks and compare insider buying, fund holdings and valuation. Free preview and Pro.",
-  "repository": {"url":"https://github.com/AlertInvest/alert-invest-mcp","source":"github"},
+  "repository": {
+    "url": "https://github.com/AlertInvest/alert-invest-mcp",
+    "source": "github"
+  },
   "websiteUrl": "https://app.alert-invest.com/mcp?via=registry",
-  "version": "1.0.0",
-  "remotes": [{"type":"streamable-http","url":"https://app.alert-invest.com/api/mcp"}]
+  "version": "1.0.1",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.alert-invest.com/api/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://alert-invest.com/wp-content/uploads/2025/04/cropped-wfTUi-180x180.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ]
 }
