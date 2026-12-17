@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Zouavita/alert-invest-mcp",
+  "title": "Alert Invest Stock Screener",
+  "description": "Screen stocks and compare insider buying, fund holdings and valuation. Free preview and Pro.",
+  "repository": {"url":"https://github.com/Zouavita/alert-invest-mcp","source":"github"},
+  "websiteUrl": "https://app.alert-invest.com/mcp?via=registry",
+  "version": "1.0.0",
+  "remotes": [{"type":"streamable-http","url":"https://app.alert-invest.com/api/mcp"}]
+}
