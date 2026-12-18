@@ -46,7 +46,7 @@ For other clients use their remote MCP settings. [OpenClaw configuration referen
 | screen_stocks | `{"maxPE":25,"minROIC":10}` |
 | cross_rankings | `{"rankings":["insiders","fund-moves"]}` |
 
-Free shows ranks 11 and 12 when available, with up to 100 calls per month per public IP. Empty previews do not rule out overlap in the Top 10. Filings can lag trades. These are research signals, separate from portfolio decisions.
+Free shows ranks 11 and 12 when available. Lists of 2–10 show only the last rank. A sole result stays private. Free access allows up to 100 calls per month per public IP. Empty previews do not rule out overlap in the Top 10. Filings can lag trades. These are research signals, separate from portfolio decisions.
 
 [Pro](https://app.alert-invest.com/mcp?via=github#plans) includes the full screener, Top 10 comparisons and 3,000 monthly calls per account. Create a 90-day key in [Settings](https://app.alert-invest.com/screener/settings#agent-access). Configure the Authorization header privately as Bearer followed by a space and your key. Never paste credentials into chat, issues or shared files. Revoke exposed keys in Settings.
 
