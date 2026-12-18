@@ -35,6 +35,10 @@ Start a fresh session. If you prefer a manual setup, copy the [skill folder](ski
 
 For other clients use their remote MCP settings. [OpenClaw configuration reference](https://docs.openclaw.ai/gateway/config-extensions).
 
+## Research skills
+
+The [Alert Invest research pack](https://github.com/AlertInvest/alert-invest-skills) includes a router and 19 workflows. Start with the [weekly watchlist](https://github.com/AlertInvest/alert-invest-skills/blob/main/skills/alert-invest-weekly-watchlist-screener/SKILL.md) to review the available rows, then check a candidate against its latest filings. Install the selected skills separately in a compatible client or use the checklists manually. The pack uses this same MCP endpoint and respects your existing access level.
+
 ## Try a question
 
 > Which companies appear in both reported insider buying and quarterly increases by tracked funds? Show the original ranks and reporting periods.
